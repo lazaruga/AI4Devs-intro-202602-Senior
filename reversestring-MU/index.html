@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reverse String - Advanced</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background-color: #f4f4f4;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    }
+
+    h1 { text-align: center; margin-bottom: 1.25rem; }
+
+    .version-selector {
+      margin-bottom: 1rem;
+    }
+
+    .version-selector h2 {
+      font-size: 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .check {
+      display: flex;
+      gap: 0.6rem;
+      align-items: center;
+      margin: 0.5rem 0;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .hint {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    hr { margin: 1rem 0; border: 0; border-top: 1px solid #ddd; }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 0.65rem;
+      margin: 0.5rem 0 1rem 0;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.75rem;
+      border: none;
+      background-color: #007bff;
+      color: #fff;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover { background-color: #0056b3; }
+
+    .result {
+      margin-top: 1rem;
+      font-weight: 700;
+      text-align: center;
+      word-break: break-word;
+      min-height: 1.2em; /* evita saltos de layout */
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <h1>Reverse String</h1>
+
+    <!-- Selector de versión (checkboxes, pero solo 1 activo) -->
+    <section class="version-selector" aria-label="Version selector">
+      <h2>Select Version</h2>
+
+      <label class="check">
+        <input type="checkbox" id="version1" />
+        Version 1 – Button always visible
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="version2" />
+        Version 2 – Button visible if > 3 characters
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="version3" />
+        Version 3 – Real-time reverse (no button)
+      </label>
+
+      <p class="hint" id="versionHint">Choose exactly one version.</p>
+    </section>
+
+    <hr />
+
+    <label for="textInput">Enter text:</label>
+    <input
+      type="text"
+      id="textInput"
+      placeholder="Type something..."
+      autocomplete="off"
+    />
+
+    <button id="reverseBtn" type="button">Reverse Text</button>
+
+    <p id="result" class="result" aria-live="polite"></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
